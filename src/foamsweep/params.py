@@ -53,7 +53,7 @@ class ParameterSpace:
         for name, (lo, hi) in self.ranges.items():
             axes[name] = np.linspace(lo, hi, points_per_range).tolist()
         names = list(axes)
-        return [dict(zip(names, combo)) for combo in itertools.product(*axes.values())]
+        return [dict(zip(names, combo, strict=True)) for combo in itertools.product(*axes.values())]
 
     def lhs(self, n: int, seed: Optional[int] = None) -> List[Dict[str, float]]:
         """Latin hypercube sample of ``n`` points.
