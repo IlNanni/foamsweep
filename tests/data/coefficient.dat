@@ -1,0 +1,14 @@
+# Force and moment coefficients
+# dragDir     : (1 0 0)
+# sideDir     : (0 1 0)
+# liftDir     : (0 0 1)
+# CofR        : (0 0 0)
+# lRef        : 0.3
+# Aref        : 0.15
+# magUInf     : 20
+#
+# Time	Cd	Cd(f)	Cd(r)	Cl	Cl(f)	Cl(r)	CmPitch	CmRoll	CmYaw	Cs	Cs(f)	Cs(r)
+1	0.400	0.2	0.2	-1.00	-0.5	-0.5	0.10	0	0	0	0	0
+2	0.300	0.15	0.15	-1.50	-0.75	-0.75	0.12	0	0	0	0	0
+3	0.250	0.125	0.125	-2.00	-1.0	-1.0	0.14	0	0	0	0	0
+4	0.250	0.125	0.125	-2.00	-1.0	-1.0	0.14	0	0	0	0	0

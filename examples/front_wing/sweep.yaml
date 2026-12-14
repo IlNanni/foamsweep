@@ -1,0 +1,31 @@
+# Front-wing study: angle of attack of the main element and slot gap to the flap.
+#
+# `template_case/` is not shipped: copy your own working OpenFOAM case here and put
+# {{aoa_deg}} and {{gap_mm}} where those values appear (geometry transform dict,
+# blockMeshDict, or a parametric geometry script called in `steps`).
+
+template: template_case
+study_dir: study
+
+parameters:
+  aoa_deg: {range: [-2, 12]}
+  gap_mm:  {values: [8, 10, 12, 14]}
+
+sampling:
+  method: lhs
+  n: 24
+  seed: 42
+
+steps:
+  - ./Allclean || true
+  - surfaceTransformPoints -rollPitchYaw "(0 {{aoa_deg}} 0)" constant/triSurface/main.stl constant/triSurface/main_rot.stl
+  - blockMesh
+  - snappyHexMesh -overwrite
+  - checkMesh
+  - simpleFoam
+
+timeout_s: 7200
+
+objectives:
+  Cl: min   # more downforce
+  Cd: min   # less drag
