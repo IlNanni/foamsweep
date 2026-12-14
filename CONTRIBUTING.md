@@ -7,7 +7,7 @@ if you can, a stripped-down template case.
 ## Development setup
 
 ```bash
-git clone https://github.com/<you>/foamsweep
+git clone https://github.com/IlNanni/foamsweep
 cd foamsweep
 pip install -e ".[dev]"
 pytest

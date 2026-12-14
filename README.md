@@ -23,7 +23,7 @@ foamsweep pareto  sweep.yaml          # non-dominated designs (e.g. downforce vs
 
 ```bash
 pip install foamsweep            # once published; for now:
-pip install git+https://github.com/<you>/foamsweep
+pip install git+https://github.com/IlNanni/foamsweep
 ```
 
 You need a working OpenFOAM installation (ESI `v2xxx` or Foundation) on the machine
